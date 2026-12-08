@@ -1,0 +1,17 @@
+name = "prime-auto"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "public"
+
+# Database for cars. Create it, then paste its id below (see README step 2).
+[[d1_databases]]
+binding = "DB"
+database_name = "prime-auto-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# Storage for car photos (README step 3).
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "prime-auto-photos"
+
+# Secrets are NOT stored here. Set DEALER_PASSWORD and SESSION_SECRET
+# in the Cloudflare dashboard or with `wrangler pages secret put` (README step 4).

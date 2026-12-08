@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04150E">
+<meta name="robots" content="noindex,nofollow">
+<title>Dealer stock</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/dealer/"><span class="logo" aria-hidden="true">P</span><span><b>Dealer stock</b><small>Only you can see this page</small></span></a>
+  <nav class="nav" aria-label="Dealer">
+    <a href="/" target="_blank" rel="noopener">View public site</a>
+    <button class="btn gold" type="button" id="logout" hidden>Sign out</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="loginView" hidden>
+    <form class="login" id="loginForm">
+      <h1 style="font-size:24px">Dealer sign in</h1>
+      <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+      <div class="err" id="loginErr" role="alert"></div>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <section id="panelView" hidden>
+    <div class="stats" id="stats"></div>
+
+    <div class="panel">
+      <h2>Add a car</h2>
+      <form class="form" id="addForm" autocomplete="off">
+        <div class="field"><label for="aName">Year and model</label><input id="aName" type="text" maxlength="80" placeholder="2020 Toyota Fortuner" required></div>
+        <div class="field"><label for="aKm">Mileage (km)</label><input id="aKm" type="number" min="0" step="1" placeholder="64000"></div>
+        <div class="field"><label for="aPrice">Price (USD)</label><input id="aPrice" type="number" min="1" step="1" placeholder="41000" required></div>
+        <div class="field"><label for="aGear">Gearbox</label><select id="aGear"></select></div>
+        <div class="field"><label for="aFuel">Fuel</label><select id="aFuel"></select></div>
+        <div class="field"><label for="aKind">Body type</label><select id="aKind"></select></div>
+        <div class="field"><label for="aColor">Colour</label><select id="aColor"></select></div>
+        <div class="field"><label for="aTag">Label</label><select id="aTag"></select></div>
+        <div class="field wide"><label for="aDesc">Description (optional)</label><textarea id="aDesc" maxlength="1000" placeholder="Service history, extras, condition"></textarea></div>
+        <div class="field wide"><label for="aPhotos">Photos (up to 12)</label><input id="aPhotos" type="file" accept="image/*" multiple></div>
+        <div class="field" style="justify-content:flex-end"><button class="btn" type="submit" id="addBtn">Add to stock</button></div>
+      </form>
+    </div>
+
+    <h2 style="font-size:22px;margin:24px 0 12px">All cars</h2>
+    <div id="list"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="/js/common.js"></script>
+<script src="/js/dealer.js"></script>
+</body>
+</html>
